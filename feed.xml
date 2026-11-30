@@ -19,6 +19,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>2345</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -44,6 +45,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Direct Drive Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -69,6 +71,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Direct Drive Motors</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -95,6 +98,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Direct Drive Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -122,6 +126,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -149,6 +154,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -176,6 +182,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -203,6 +210,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -230,6 +238,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -257,6 +266,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -284,6 +294,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -311,6 +322,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -338,6 +350,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -365,6 +378,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -392,6 +406,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -419,6 +434,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -446,6 +462,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -473,6 +490,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -505,6 +523,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -533,6 +552,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -560,6 +580,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Underwater Thrusters</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -588,6 +609,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -616,6 +638,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -644,6 +667,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -672,6 +696,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -700,6 +725,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -728,6 +754,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -757,6 +784,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKE Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -786,6 +814,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKE Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -815,6 +844,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKE Series</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -843,6 +873,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKA Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -871,6 +902,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -897,6 +929,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -925,6 +958,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKE Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -955,6 +989,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -982,6 +1017,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1009,6 +1045,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1038,6 +1075,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1065,6 +1103,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1092,6 +1131,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1120,6 +1160,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKE Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1150,6 +1191,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1178,6 +1220,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1206,6 +1249,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1235,6 +1279,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKA Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1263,6 +1308,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1290,6 +1336,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1318,6 +1365,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AK Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1346,6 +1394,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKH Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1374,6 +1423,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>AKH Series</g:product_type>
+    <g:custom_label_0>tier-a-600-plus</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1402,6 +1452,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1430,6 +1481,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1458,6 +1510,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1486,6 +1539,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1513,6 +1567,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1540,6 +1595,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1565,6 +1621,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1590,6 +1647,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1619,6 +1677,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1648,6 +1707,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1673,6 +1733,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1698,6 +1759,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1724,6 +1786,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7275</g:google_product_category>
     <g:product_type>Gimbal Motors</g:product_type>
+    <g:custom_label_0>tier-b-300-599</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1754,6 +1817,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1784,6 +1848,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1814,6 +1879,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1842,6 +1908,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1870,6 +1937,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1900,6 +1968,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1930,6 +1999,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1960,6 +2030,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -1988,6 +2059,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2016,6 +2088,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2046,6 +2119,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2076,6 +2150,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2104,6 +2179,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2132,6 +2208,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2163,6 +2240,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2194,6 +2272,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2223,6 +2302,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2252,6 +2332,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2281,6 +2362,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2310,6 +2392,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2338,6 +2421,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2366,6 +2450,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2398,6 +2483,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2430,6 +2516,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2459,6 +2546,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2488,6 +2576,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>500049</g:google_product_category>
     <g:product_type>Frameless Motors</g:product_type>
+    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2517,6 +2606,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7182</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2545,6 +2635,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7182</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2571,6 +2662,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7182</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2599,6 +2691,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2627,6 +2720,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2655,6 +2749,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2683,6 +2778,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2711,6 +2807,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2739,6 +2836,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2767,6 +2865,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2795,6 +2894,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2823,6 +2923,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2851,6 +2952,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2879,6 +2981,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2907,6 +3010,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2935,6 +3039,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2963,6 +3068,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -2991,6 +3097,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3019,6 +3126,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3047,6 +3155,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3075,6 +3184,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3103,6 +3213,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3131,6 +3242,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3159,6 +3271,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>
@@ -3187,6 +3300,7 @@
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>7264</g:google_product_category>
     <g:product_type>Accessories</g:product_type>
+    <g:custom_label_0>accessory-exclude</g:custom_label_0>
     <g:shipping>
       <g:country>US</g:country>
       <g:service>Standard</g:service>

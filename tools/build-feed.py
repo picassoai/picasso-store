@@ -111,6 +111,27 @@ def google_category(p):
     return 7182         # USB Adapters - the RUBIK/S-LINK configuration modules
 
 
+# Shopping can only split bids by brand, product type, category or item id.
+# Every part here is CubeMars, under one of nine product types, so none of
+# those separates a $1,109 actuator from a $6 cable. custom_label_0 is the
+# only field left that can, and the band worth splitting on is price: the
+# margin rate is flat across the catalogue, so the money in a sale tracks the
+# price directly.
+#
+# Accessories are labelled to be excluded rather than bid down. A $25 link
+# module earns about $9, and at a $1.50 click it needs six clicks to break
+# even. They sell as an add-on to a motor, not as the thing that wins the
+# customer, and they keep their free listings either way.
+def custom_label(p):
+    if p["collection"] == "accessories":
+        return "accessory-exclude"
+    if p["price"] >= 600:
+        return "tier-a-600-plus"
+    if p["price"] >= 300:
+        return "tier-b-300-599"
+    return "tier-c-under-300"
+
+
 def item(p, zones, coll_name):
     url = "%s/%s.html" % (SITE, p["id"])
     imgs = ["%s/assets/img/products-branded/%s" % (SITE, i) for i in p["images"]]
@@ -164,6 +185,7 @@ def item(p, zones, coll_name):
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>%d</g:google_product_category>
     <g:product_type>%s</g:product_type>
+    <g:custom_label_0>%s</g:custom_label_0>
 %s
     <g:min_handling_time>%d</g:min_handling_time>
     <g:max_handling_time>%d</g:max_handling_time>
@@ -174,6 +196,7 @@ def item(p, zones, coll_name):
         esc(imgs[0]) if imgs else "", extra, avail,
         p["price"], esc(p.get("brand") or "CubeMars"), esc(p["name"]),
         google_category(p), esc(coll_name or p["series"]),
+        esc(custom_label(p)),
         shipping_block(p["price"], zones),
         HANDLING_MIN, HANDLING_MAX, TRANSIT_MIN, TRANSIT_MAX)
 
