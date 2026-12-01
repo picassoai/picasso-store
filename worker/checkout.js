@@ -13,9 +13,15 @@
  *      (the sk_live_... value — it never appears in this repository)
  *   3. Copy the worker URL into SITE.checkoutEndpoint in assets/js/data.js
  *
- * Tracking numbers: open the payment in the Dashboard and add metadata
- * `tracking`, and optionally `carrier` and `tracking_url`. That is what the
- * order lookup on the site reads; nothing else has to be kept in step.
+ * Tracking numbers: open <worker url>/admin, look the order up by its
+ * reference and save the number - that writes the metadata for you and is
+ * the way to do it, because a key name mistyped by hand saves without
+ * complaint and the customer's page silently goes on saying the order has
+ * not shipped. Set the secret ADMIN_PASSWORD to switch that page on; leave
+ * it unset and every /admin route answers 404. By hand instead: open the
+ * payment in the Dashboard and add metadata `tracking`, and optionally
+ * `carrier` and `tracking_url`. Either way that is what the order lookup on
+ * the site reads; nothing else has to be kept in step.
  *
  * For PayPal (and Venmo, which rides on the same integration), also add
  * secrets PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET, and put the same client
@@ -223,9 +229,18 @@ export default {
   async fetch(request, env) {
     /* Preflight is legitimate and costs nothing, so it is not counted. */
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
-    if (request.method !== "POST") return json({ error: "POST only" }, 405);
 
     const path = new URL(request.url).pathname.replace(/\/+$/, "");
+
+    /* The owner's page is served from here rather than from the site: the
+       site is a public repository on GitHub Pages, so it can hold no password
+       and check none. It carries its own auth and its own rate limit, and it
+       answers GET, which the guard below would otherwise refuse. */
+    if (path === "/admin" || path.startsWith("/admin/")) {
+      return await adminRoute(path, request, env);
+    }
+
+    if (request.method !== "POST") return json({ error: "POST only" }, 405);
 
     /* Checked before the body is read, so a flood costs almost nothing. */
     if (rateLimited(request, path)) {
@@ -482,3 +497,522 @@ async function paypalCapture(payload, env) {
   }
   return json({ ok: true, id: done.id });
 }
+
+/* ---------- admin ------------------------------------------------------- */
+
+/* The owner's side of the order lookup: find an order by its reference alone,
+ * and write a tracking number onto it.
+ *
+ * This exists because the alternative is hand-typing three metadata keys into
+ * the Stripe dashboard for every shipment, and a typo in a key name there is
+ * silent - `Tracking` instead of `tracking` saves without complaint and the
+ * customer's page goes on saying the order has not shipped. Nobody finds out
+ * until the customer writes in.
+ *
+ * It is served from the worker rather than the site because the site is a
+ * public repository on GitHub Pages: it can hold no secret and check no
+ * password. Here there is already a Stripe key, so this is where the one
+ * credential belongs.
+ *
+ * Set the secret ADMIN_PASSWORD in Cloudflare to switch it on. Leave it unset
+ * and every /admin route answers 404 - a worker deployed without it exposes
+ * nothing and admits to nothing.
+ */
+
+const ADMIN_USER = "picasso";
+const ADMIN_FAIL_WINDOW_MS = 900000;
+const ADMIN_FAIL_MAX = 10;
+
+/* Per-isolate, like the rate limiter above, so an attacker spread across
+   datacentres gets more than ten tries. It is a brake on guessing, not the
+   thing that makes the password safe - length does that. */
+const adminFails = new Map();
+
+/* A plain === leaks the length of the matching prefix through timing, and
+   over enough requests that is the password. */
+function sameSecret(a, b) {
+  const enc = new TextEncoder();
+  const x = enc.encode(String(a)), y = enc.encode(String(b));
+  let diff = x.length ^ y.length;
+  const n = Math.max(x.length, y.length);
+  for (let i = 0; i < n; i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+}
+
+function adminAuthed(request, env) {
+  const header = request.headers.get("Authorization") || "";
+  if (!header.startsWith("Basic ")) return false;
+  let decoded;
+  try { decoded = atob(header.slice(6)); } catch { return false; }
+  const cut = decoded.indexOf(":");
+  if (cut < 0) return false;
+  return sameSecret(decoded.slice(0, cut), ADMIN_USER) &&
+         sameSecret(decoded.slice(cut + 1), env.ADMIN_PASSWORD);
+}
+
+function adminFailWindow(request) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (!ip) return null;
+  const cutoff = Date.now() - ADMIN_FAIL_WINDOW_MS;
+  const recent = (adminFails.get(ip) || []).filter((t) => t > cutoff);
+  adminFails.set(ip, recent);
+  return { ip, cutoff, recent };
+}
+
+function adminLockedOut(request) {
+  const w = adminFailWindow(request);
+  return w ? w.recent.length >= ADMIN_FAIL_MAX : false;
+}
+
+function adminFailed(request) {
+  const w = adminFailWindow(request);
+  if (!w) return;
+  w.recent.push(Date.now());
+  adminFails.set(w.ip, w.recent);
+  if (adminFails.size > 1000) {
+    for (const [k, times] of adminFails) {
+      if (times[times.length - 1] <= w.cutoff) adminFails.delete(k);
+    }
+  }
+}
+
+/* Getting in forgives whatever came before it, so a few fumbled attempts
+   earlier in the window cannot add up to a lockout once the right password
+   has been given. */
+function adminCleared(request) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) adminFails.delete(ip);
+}
+
+/* No CORS headers: this is same-origin only. The customer-facing endpoints
+   answer picassointelligence.com; nothing on the public site may call these,
+   and without Access-Control-Allow-Credentials a browser would not send the
+   password across origins even if something tried. */
+function adminJson(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
+async function adminRoute(path, request, env) {
+  if (!env.ADMIN_PASSWORD) return new Response("Not found", { status: 404 });
+
+  if (adminLockedOut(request)) {
+    return new Response("Too many attempts. Wait fifteen minutes.", {
+      status: 429,
+      headers: { "Retry-After": "900", "Cache-Control": "no-store" },
+    });
+  }
+  if (!adminAuthed(request, env)) {
+    /* Only a wrong password counts against the limit. A browser's first
+       request to a protected page carries no credentials at all - it waits to
+       be asked - so counting that would lock the owner out after ten ordinary
+       visits with the right password in hand. */
+    if ((request.headers.get("Authorization") || "").startsWith("Basic ")) {
+      adminFailed(request);
+    }
+    return new Response("Authentication required.", {
+      status: 401,
+      headers: {
+        "WWW-Authenticate": 'Basic realm="Picasso Intelligence orders", charset="UTF-8"',
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+  adminCleared(request);
+
+  if (path === "/admin") {
+    if (request.method !== "GET") return adminJson({ error: "GET only" }, 405);
+    return new Response(ADMIN_HTML, {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+      },
+    });
+  }
+
+  if (request.method !== "POST") return adminJson({ error: "POST only" }, 405);
+  let payload;
+  try { payload = await request.json(); }
+  catch { return adminJson({ error: "Malformed request." }, 400); }
+
+  try {
+    if (path === "/admin/order") return await adminOrder(payload, env);
+    if (path === "/admin/ship") return await adminShip(payload, env);
+  } catch (err) {
+    console.log("admin error", path, String(err && err.message || err));
+    return adminJson({ error: "Stripe could not be reached." }, 502);
+  }
+  return adminJson({ error: "No such endpoint." }, 404);
+}
+
+async function findOrder(env, ref) {
+  const q = encodeURIComponent('metadata["order"]:"' + ref + '"');
+  const found = await stripeGet(env, "/payment_intents/search?limit=1&query=" + q);
+  return (found.data || [])[0] || null;
+}
+
+async function stripePost(env, path, form) {
+  const res = await fetch("https://api.stripe.com/v1" + path, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + env.STRIPE_SECRET_KEY,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: form,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error("stripe " + path + ": " + JSON.stringify(data));
+  return data;
+}
+
+const REF_RE = /^PI-[A-Z2-9]{6}$/;
+
+async function adminOrder(payload, env) {
+  if (!env.STRIPE_SECRET_KEY) return adminJson({ error: "Stripe is not configured." }, 500);
+  const ref = String(payload.reference || "").trim().toUpperCase();
+  if (!REF_RE.test(ref)) return adminJson({ error: "References look like PI-GWRXJN." }, 400);
+
+  const hit = await findOrder(env, ref);
+  if (!hit) return adminJson({ error: "No order with that reference." }, 404);
+
+  const full = await stripeGet(env, "/payment_intents/" + hit.id + "?expand[]=latest_charge");
+  const charge = full.latest_charge || {};
+  const billing = charge.billing_details || {};
+  const meta = full.metadata || {};
+  const ship = full.shipping || {};
+  const a = ship.address || billing.address || {};
+
+  return adminJson({
+    reference: ref,
+    placed: full.created,
+    amount: money(full.amount),
+    paid: full.status === "succeeded",
+    clearing: full.status === "processing",
+    refunded: Boolean(charge.refunded) || (charge.amount_refunded || 0) > 0,
+    /* The owner's view, unlike the customer's, names who bought it: knowing
+       which order you are about to mark shipped is the entire point. */
+    email: full.receipt_email || billing.email || "",
+    who: ship.name || billing.name || "",
+    where: [a.line1, a.line2, a.city, a.state, a.postal_code, a.country]
+      .filter(Boolean).join(", "),
+    carrier: meta.carrier || "",
+    tracking: meta.tracking || "",
+    trackingUrl: meta.tracking_url || "",
+  });
+}
+
+/* Spelt exactly as the carrier's own site wants it. An unlisted carrier is
+   fine - the owner pastes the link instead. */
+const CARRIER_LINK = {
+  UPS: (n) => "https://www.ups.com/track?tracknum=" + encodeURIComponent(n),
+  FedEx: (n) => "https://www.fedex.com/fedextrack/?trknbr=" + encodeURIComponent(n),
+  USPS: (n) => "https://tools.usps.com/go/TrackConfirmAction?tLabels=" + encodeURIComponent(n),
+  DHL: (n) => "https://www.dhl.com/us-en/home/tracking.html?tracking-id=" + encodeURIComponent(n),
+};
+
+async function adminShip(payload, env) {
+  if (!env.STRIPE_SECRET_KEY) return adminJson({ error: "Stripe is not configured." }, 500);
+  const ref = String(payload.reference || "").trim().toUpperCase();
+  if (!REF_RE.test(ref)) return adminJson({ error: "References look like PI-GWRXJN." }, 400);
+
+  const carrier = String(payload.carrier || "").trim().slice(0, 40);
+  const tracking = String(payload.tracking || "").trim().slice(0, 80);
+  /* An empty number is how a wrong one gets taken back, so it is allowed -
+     but a number with no carrier would leave the customer's page naming the
+     shipment to nobody. */
+  if (tracking && !carrier) {
+    return adminJson({ error: "Give the carrier as well as the number." }, 400);
+  }
+  let url = String(payload.trackingUrl || "").trim().slice(0, 300);
+  if (tracking && !url && CARRIER_LINK[carrier]) url = CARRIER_LINK[carrier](tracking);
+  /* This lands in an href on a page the customer opens, so it may only ever
+     be a link - an unchecked field here is somewhere to put javascript:. */
+  if (url && !/^https:\/\//i.test(url)) {
+    return adminJson({ error: "A tracking link has to start with https://" }, 400);
+  }
+
+  const hit = await findOrder(env, ref);
+  if (!hit) return adminJson({ error: "No order with that reference." }, 404);
+
+  /* Stripe deletes a metadata key sent empty, which is exactly what undoing a
+     mistyped number should do - and why all three are always written, rather
+     than only the ones that have a value. */
+  const form = new URLSearchParams();
+  form.set("metadata[tracking]", tracking);
+  form.set("metadata[carrier]", tracking ? carrier : "");
+  form.set("metadata[tracking_url]", tracking ? url : "");
+  await stripePost(env, "/payment_intents/" + hit.id, form);
+
+  return adminJson({ ok: true, reference: ref, carrier, tracking, trackingUrl: url });
+}
+
+/* The page itself. One file, no build step, no CDN: it is served from the
+   worker, so anything it asked the network for would be one more thing that
+   can be down when a shipment needs recording. */
+const ADMIN_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Orders — Picasso Intelligence</title>
+<style>
+  :root {
+    --bg: #f7f8f8; --card: #fff; --ink: #1b2124; --muted: #6a757a;
+    --line: #dde3e5; --accent: #548490; --bad: #b4342b; --good: #1f7a4d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14191b; --card: #1c2325; --ink: #e8edee; --muted: #94a1a6;
+      --line: #2d383b; --accent: #7fb3bf; --bad: #e8736a; --good: #5cc48d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 28px 16px 80px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 26px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; margin-bottom: 18px;
+  }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+  input, select {
+    width: 100%; padding: 10px 12px; font: inherit; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 > :first-child { flex: 1; }
+  button {
+    padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    white-space: nowrap;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .field { margin-bottom: 14px; }
+  .kv { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; font-size: 15px; }
+  .kv + .kv { border-top: 1px solid var(--line); }
+  .kv span:first-child { color: var(--muted); flex: none; }
+  .kv span:last-child { text-align: right; word-break: break-word; }
+  .seen {
+    margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+    background: var(--bg); border: 1px dashed var(--line); font-size: 14px;
+  }
+  .seen b { display: block; color: var(--muted); font-weight: 600;
+            font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+            margin-bottom: 4px; }
+  .msg { padding: 11px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 14px; }
+  .msg.bad { background: rgba(180,52,43,0.12); color: var(--bad); }
+  .msg.good { background: rgba(31,122,77,0.12); color: var(--good); }
+  .hide { display: none; }
+  .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Orders</h1>
+  <p class="sub">Look an order up by its reference and record the shipment.
+    Saving writes straight to Stripe — the customer's tracking page shows it at once.</p>
+
+  <div class="card">
+    <label for="ref">Order reference</label>
+    <div class="row2">
+      <input id="ref" placeholder="PI-XXXXXX" autocomplete="off" spellcheck="false"
+             autocapitalize="characters">
+      <button id="find">Look up</button>
+    </div>
+  </div>
+
+  <div id="msg" class="msg hide"></div>
+
+  <div id="order" class="card hide"></div>
+
+  <div id="shipbox" class="card hide">
+    <div class="field">
+      <label for="carrier">Carrier</label>
+      <select id="carrier">
+        <option value="">—</option>
+        <option>UPS</option>
+        <option>FedEx</option>
+        <option>USPS</option>
+        <option>DHL</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tracking">Tracking number</label>
+      <input id="tracking" placeholder="1Z999AA10123456784" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="url">Tracking link <span id="autonote">— filled in for you</span></label>
+      <input id="url" placeholder="https://..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="row2">
+      <button id="save">Save and mark shipped</button>
+      <button id="clear" class="ghost">Clear</button>
+    </div>
+  </div>
+
+  <p class="foot">Picasso Intelligence LLC</p>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var current = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function say(text, kind) {
+    var m = $("msg");
+    if (!text) { m.className = "msg hide"; m.textContent = ""; return; }
+    m.className = "msg " + (kind || "bad");
+    m.textContent = text;
+  }
+
+  function post(path, body) {
+    return fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error(d.error || "That did not work.");
+        return d;
+      });
+    });
+  }
+
+  /* The same sentence the customer's own tracking page builds, so what is on
+     this screen is what they are reading. */
+  function customerStatus(d) {
+    if (d.refunded) return "Refunded";
+    if (d.tracking) return "Shipped";
+    if (d.paid) return "Paid — preparing your shipment";
+    if (d.clearing) return "Bank payment clearing, usually three to four business days";
+    return "Payment not completed";
+  }
+
+  function kv(k, v) {
+    return '<div class="kv"><span>' + esc(k) + "</span><span>" + v + "</span></div>";
+  }
+
+  function show(d) {
+    current = d;
+    var when = new Date(d.placed * 1000).toLocaleDateString("en-US",
+      { year: "numeric", month: "long", day: "numeric" });
+    var days = Math.floor((Date.now() / 1000 - d.placed) / 86400);
+    var age = days === 0 ? "today" : days === 1 ? "1 day ago" : days + " days ago";
+
+    $("order").innerHTML =
+      kv("Order", "<b>" + esc(d.reference) + "</b>") +
+      kv("Placed", esc(when) + ' <span style="color:var(--muted)">(' + esc(age) + ")</span>") +
+      kv("Total", "$" + esc(d.amount)) +
+      kv("Customer", esc(d.who || "—")) +
+      kv("Email", esc(d.email || "—")) +
+      kv("Ship to", esc(d.where || "—")) +
+      '<div class="seen"><b>What the customer sees now</b>' +
+        esc(customerStatus(d)) +
+        (d.tracking ? " · " + esc(d.carrier || "") + " " + esc(d.tracking) : "") +
+      "</div>";
+    $("order").className = "card";
+
+    $("carrier").value = d.carrier || "";
+    $("tracking").value = d.tracking || "";
+    $("url").value = d.trackingUrl || "";
+    $("shipbox").className = "card";
+  }
+
+  /* Pre-fill the link the moment there is a carrier and a number to build it
+     from, but never overwrite one that has been typed by hand. */
+  var autoFilled = "";
+  function autoLink() {
+    var c = $("carrier").value, n = $("tracking").value.trim();
+    var make = {
+      UPS: function (x) { return "https://www.ups.com/track?tracknum=" + encodeURIComponent(x); },
+      FedEx: function (x) { return "https://www.fedex.com/fedextrack/?trknbr=" + encodeURIComponent(x); },
+      USPS: function (x) { return "https://tools.usps.com/go/TrackConfirmAction?tLabels=" + encodeURIComponent(x); },
+      DHL: function (x) { return "https://www.dhl.com/us-en/home/tracking.html?tracking-id=" + encodeURIComponent(x); }
+    }[c];
+    var box = $("url");
+    if (box.value && box.value !== autoFilled) { $("autonote").textContent = ""; return; }
+    if (make && n) {
+      autoFilled = make(n);
+      box.value = autoFilled;
+      $("autonote").textContent = "— filled in for you";
+    }
+  }
+  $("carrier").addEventListener("change", autoLink);
+  $("tracking").addEventListener("input", autoLink);
+
+  function lookUp() {
+    var ref = $("ref").value.trim().toUpperCase();
+    $("ref").value = ref;
+    if (!ref) return;
+    say("");
+    $("find").disabled = true;
+    post("/admin/order", { reference: ref })
+      .then(show)
+      .catch(function (e) {
+        current = null;
+        $("order").className = "card hide";
+        $("shipbox").className = "card hide";
+        say(e.message);
+      })
+      .then(function () { $("find").disabled = false; });
+  }
+
+  $("find").addEventListener("click", lookUp);
+  $("ref").addEventListener("keydown", function (e) { if (e.key === "Enter") lookUp(); });
+
+  function send(body, done) {
+    say("");
+    $("save").disabled = $("clear").disabled = true;
+    post("/admin/ship", body)
+      .then(function () {
+        say(done, "good");
+        return post("/admin/order", { reference: body.reference }).then(show);
+      })
+      .catch(function (e) { say(e.message); })
+      .then(function () { $("save").disabled = $("clear").disabled = false; });
+  }
+
+  $("save").addEventListener("click", function () {
+    if (!current) return;
+    var n = $("tracking").value.trim();
+    if (!n) { say("Put the tracking number in first."); return; }
+    send({
+      reference: current.reference,
+      carrier: $("carrier").value,
+      tracking: n,
+      trackingUrl: $("url").value.trim()
+    }, "Saved. The customer's page now says Shipped.");
+  });
+
+  $("clear").addEventListener("click", function () {
+    if (!current) return;
+    if (!confirm("Remove the tracking number from " + current.reference +
+                 "? The customer's page will go back to saying it has not shipped.")) return;
+    send({ reference: current.reference, carrier: "", tracking: "", trackingUrl: "" },
+         "Cleared.");
+  });
+
+  $("ref").focus();
+})();
+</script>
+</body>
+</html>`;
