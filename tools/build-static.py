@@ -120,6 +120,10 @@ def parse_products(src):
         # Dimensioned drawings, wiring diagrams and cogging-torque plots, which
         # the manufacturer publishes and we did not carry. Read as pairs so a
         # caption cannot drift away from the file it belongs to.
+        dls = re.search(r'downloads: \[(.*?)\]', tail, re.S)
+        downloads = re.findall(
+            r'\{\s*f:\s*"([^"]+)",\s*t:\s*"([^"]+)",\s*s:\s*"([^"]+)"\s*\}',
+            dls.group(1)) if dls else []
         tch = re.search(r'tech: \[(.*?)\]', tail, re.S)
         tech = re.findall(r'\{\s*f:\s*"([^"]+)",\s*t:\s*"([^"]+)"\s*\}',
                           tch.group(1)) if tch else []
@@ -137,6 +141,7 @@ def parse_products(src):
             "blurb": blurb.group(1).replace('\\"', '"') if blurb else "",
             "images": re.findall(r'"([^"]+)"', imgs.group(1)) if imgs else [],
             "tech": tech,
+            "downloads": downloads,
             "video": {"v": vid.group(1), "p": vid.group(2)} if vid else None,
             "variantLabel": field("variantLabel"),
             "variantAxis": field("variantAxis"),
@@ -1037,6 +1042,23 @@ def video_block(p):
             % (poster, esc(v["v"]), esc(p["variantGroupName"] or p["name"])))
 
 
+def download_block(p):
+    """The crawler's copy of downloadBlock() in app.js."""
+    files = p.get("downloads") or []
+    if not files:
+        return ""
+    items = "".join(
+        '<li><a href="assets/downloads/%s" download>%s</a>'
+        '<span class="dl-meta">%s \u00b7 %s</span></li>'
+        % (esc(f), esc(t), esc(f.rsplit(".", 1)[-1].upper()), esc(size))
+        for f, t, size in files)
+    return ('<details class="spec-all downloads">'
+            '<summary>CAD and documentation</summary>'
+            '<ul class="dl-list">%s</ul>'
+            '<p class="note">Published by the manufacturer. '
+            'No sign-up and no form.</p></details>' % items)
+
+
 def tech_figures(p):
     """The manufacturer's drawings, which we were sending people elsewhere for.
 
@@ -1243,7 +1265,7 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
         variant_figure(p) +
         ("<p>%s</p>" % esc(p["blurb"]) if p["blurb"] else ""),
         freight_note(),
-        alt, table + tech_figures(p),
+        alt, table + tech_figures(p) + download_block(p),
         json.dumps(ld, ensure_ascii=False))
 
     trail = [("Store", "index.html")]

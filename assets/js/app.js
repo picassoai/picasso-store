@@ -1375,6 +1375,23 @@
       '</div><p class="note">Published by the manufacturer. Dimensions are in millimetres.</p></details>';
   }
 
+  /* Every competitor puts the CAD model behind a sign-up form. The buyer
+     already told us what they want by opening the page, so the files are
+     just here, with their size, because a 3 MB zip on a phone is a
+     different decision from a 100 KB drawing. */
+  function downloadBlock(p) {
+    var files = p.downloads || [];
+    if (!files.length) return "";
+    return '<details class="spec-all downloads"><summary>CAD and documentation</summary>' +
+      '<ul class="dl-list">' +
+      files.map(function (d) {
+        var kind = d.f.split(".").pop().toUpperCase();
+        return '<li><a href="assets/downloads/' + esc(d.f) + '" download>' + esc(d.t) +
+          '</a><span class="dl-meta">' + esc(kind) + " \u00b7 " + esc(d.s) + "</span></li>";
+      }).join("") +
+      '</ul><p class="note">Published by the manufacturer. No sign-up and no form.</p></details>';
+  }
+
   /* Pendulum tells the customer to consult a compatibility table. We already
      know which motor they are looking at, so answer the question instead. */
   function driverBoardLine(p) {
@@ -1529,6 +1546,7 @@
             'with the quote, or on request — we have not published them here rather than reproduce numbers we ' +
             'have not verified against the current datasheet.</div>') +
         techFigures(p) +
+        downloadBlock(p) +
       "</div>";
 
     var main = $("[data-main]");

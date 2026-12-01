@@ -16,6 +16,9 @@
 *.gif   binary
 *.ico   binary
 *.pdf   binary
+*.zip   binary
+*.step  binary
+*.stp   binary
 *.woff  binary
 *.woff2 binary
 *.ttf   binary

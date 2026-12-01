@@ -14,5 +14,10 @@ desktop.ini
 *.eml
 *.msg
 
+# The one place a PDF belongs in this repository: manufacturer datasheets,
+# drawings and manuals we publish on the product pages. Narrow on purpose -
+# the rule above still blocks a quote or a PO dropped anywhere else.
+!assets/downloads/*.pdf
+
 # Byte-compiled generator modules.
 tools/__pycache__/

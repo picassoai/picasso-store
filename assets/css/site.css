@@ -998,3 +998,18 @@ select.field { appearance: none; background-image: none; }
 
 /* Backorder reuses the quote dot's amber: both say "this one needs a word
    before you pay", which is the same signal to the same reader. */
+
+/* Downloads on a product page. The size sits on the right so the eye can run
+   down it; an engineer picks by what the file is, then checks what it costs
+   to fetch. */
+.downloads .dl-list { list-style: none; margin: 0; padding: 0; }
+.downloads .dl-list li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line);
+}
+.downloads .dl-list li:last-child { border-bottom: 0; }
+.downloads .dl-list a { font-weight: 600; }
+.downloads .dl-meta {
+  flex: none; font-size: 13px; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
