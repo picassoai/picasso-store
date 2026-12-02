@@ -567,7 +567,7 @@ def compare_body(a, b):
     <thead><tr><th></th><th><a href="%s.html">%s</a></th><th><a href="%s.html">%s</a></th></tr></thead>
     <tbody>%s</tbody>
   </table>
-  <p>Rows the two disagree on are marked; the figures are CubeMars'. To put
+  <p>Rows the two disagree on are marked; the figures are the manufacturer's. To put
     any other two parts side by side, <a href="compare.html">build your own
     comparison</a>.</p>
 </div>""" % (esc(a["name"]), esc(b["name"]), esc(a["name"]), esc(b["name"]),
@@ -615,8 +615,8 @@ def comparisons_index(pairs):
   %s
 </div>""" % "".join(lists)
     return page(
-        "Compare CubeMars actuators and motors side by side | Picasso Intelligence",
-        "Side-by-side comparisons of the CubeMars actuators, motors and "
+        "Compare actuators and motors side by side | Picasso Intelligence",
+        "Side-by-side comparisons of the actuators, motors and "
         "thrusters buyers decide between, with every published specification "
         "and the price per newton-metre.",
         "%s/comparisons.html" % SITE, "null", body, "comparisons",
@@ -681,9 +681,9 @@ def llms_txt(products, cols, apps, pairs=()):
         out.append("- [Actuators for %s](%s/actuators-for-%s.html): %s"
                    % (a["name"], SITE, slugify(a["name"]),
                       re.sub(r"\s+", " ", a["blurb"]).strip()))
-    out += ["- [How to read a CubeMars part number](%s/part-numbers.html): "
+    out += ["- [How to read a part number](%s/part-numbers.html): "
             "what the digits mean in AK, AKE, AKH, RI, RO, GL, SW, DW and TW "
-            "names, and which of them CubeMars does not publish." % SITE,
+            "names, and which of them the manufacturer does not publish." % SITE,
             "- [Find by specification](%s/select.html): every part on one "
             "table, sortable by torque, diameter, weight or price." % SITE,
             "",
@@ -875,7 +875,7 @@ def org_ld():
 
     Every page already carried an Organization, but only as the seller inside
     an Offer - enough to say who is selling a motor, not enough to say who we
-    are. An engine asked "who distributes CubeMars in the United States" had
+    are. An engine asked who sells these parts in the United States had
     to infer it from a footer line. This states it, and the @id lets the
     sellers in the offers point at the same node rather than a hundred
     unconnected ones.
@@ -982,7 +982,7 @@ def integrated_ids(src):
     return ids
 
 
-ALT = 'RI85-PH KV85, the two versions compared: welded, CubeMars AJD01010029, J1 pads bare, 31.5 mm; and connector, CubeMars AJD01010032, seven-pin J1 header fitted with a 200 mm harness, 32 mm. The harness pin-out is shown below them, and the three motor phase pads are bare on both.'
+ALT = 'RI85-PH KV85, the two versions compared: welded, AJD01010029, J1 pads bare, 31.5 mm; and connector, AJD01010032, seven-pin J1 header fitted with a 200 mm harness, 32 mm. The harness pin-out is shown below them, and the three motor phase pads are bare on both.'
 CAP = 'The two versions side by side. Open the image to read the pin-out.'
 
 
@@ -1061,7 +1061,7 @@ def tech_figures(p):
 
     A dimensioned drawing is the first thing a mechanical engineer asks for and
     the last thing our pages carried: anyone sizing a bracket had to leave and
-    find CubeMars' own page. The wiring diagram answers the question the
+    find the manufacturer's own page. The wiring diagram answers the question the
     specification table only hints at, and the cogging-torque plot is the one
     number a direct-drive buyer cannot infer from the others.
 
@@ -1385,16 +1385,8 @@ def parse_taxonomy(src, block_name, tail):
 
 def collection_page(c, products=None):
     slug = slugify(c["name"])
-    # Name the brand only where there is one to name. Every collection
-    # held CubeMars alone until Direct Drive Motors, and a title reading
-    # "Direct Drive Motors - CubeMars" over a MyActuator part is a lie in
-    # the one place a search engine quotes verbatim.
     held = set([c["id"]]) | set(c.get("children", ()))
-    brands = sorted({q.get("brand", "CubeMars") for q in (products or [])
-                     if q["collection"] in held})
-    title = ("%s — %s | Picasso Intelligence" % (c["name"], brands[0])
-             if len(brands) == 1
-             else "%s | Picasso Intelligence" % c["name"])
+    title = "%s | Picasso Intelligence" % c["name"]
     mine = [q for q in (products or [])
             if q["collection"] in held and q["canonical"] == q["id"]]
     mine.sort(key=lambda q: q["price"])

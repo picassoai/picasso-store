@@ -601,10 +601,10 @@
 
   /* Real product photography from the manufacturer, at most three per model,
      in two cuts of the same shots:
-       products/          CubeMars overlay logo painted out — used in listings,
+       products/          maker's logo painted out — used in listings,
                           where a wall of repeated manufacturer logos is noise
        products-branded/  untouched — used on the product page, where showing
-                          it is a genuine CubeMars part is the point
+                          it is a genuine factory part is the point
      ART.render stays as the fallback for anything with no photo. */
   var IMG_DIR = "assets/img/products/";
   var IMG_DIR_BRANDED = "assets/img/products-branded/";
@@ -616,7 +616,7 @@
        so their unbranded cut was never made and every listing that held them
        showed a broken image instead of a motor. ART.render does not catch it:
        the model has photos, they just are not on disk. Fall back to the
-       branded cut once - a visible CubeMars mark on one card is a far smaller
+       branded cut once - a visible maker's mark on one card is a far smaller
        fault than no picture - and clear the handler so a file missing from
        both directories fails quietly rather than looping. */
     var onerr = branded ? "" : ' onerror="this.onerror=null;this.src=\'' +
@@ -1298,7 +1298,7 @@
       (p.variantFigure
         ? '<figure class="variant-figure">' +
             '<a href="assets/img/' + esc(p.variantFigure) + '" target="_blank" rel="noopener">' +
-            '<img src="assets/img/' + esc(p.variantFigure) + '" alt="' + esc('RI85-PH KV85, the two versions compared: welded, CubeMars AJD01010029, J1 pads bare, 31.5 mm; and connector, CubeMars AJD01010032, seven-pin J1 header fitted with a 200 mm harness, 32 mm. The harness pin-out is shown below them, and the three motor phase pads are bare on both.') +
+            '<img src="assets/img/' + esc(p.variantFigure) + '" alt="' + esc('RI85-PH KV85, the two versions compared: welded, AJD01010029, J1 pads bare, 31.5 mm; and connector, AJD01010032, seven-pin J1 header fitted with a 200 mm harness, 32 mm. The harness pin-out is shown below them, and the three motor phase pads are bare on both.') +
             '" loading="lazy" width="1500" height="1082"></a>' +
             "<figcaption>" + esc('The two versions side by side. Open the image to read the pin-out.') + "</figcaption></figure>"
         : "");
@@ -1354,7 +1354,7 @@
 
      A dimensioned drawing is the first thing a mechanical engineer asks for
      and the last thing these pages carried: anyone sizing a bracket had to
-     leave and find CubeMars' own page. The wiring diagram answers what the
+     leave and find the manufacturer's own page. The wiring diagram answers what the
      specification table only hints at, and the cogging-torque plot is the one
      number a direct-drive buyer cannot infer from the others.
 
@@ -1404,7 +1404,7 @@
        directly under Add to cart, sent people down the dearer path for the
        same outcome and charged them for the privilege of assembling it. */
     /* Usually that version is a sibling in the same variant group. Where
-       CubeMars has moved a model to V3.0 it is a separate product instead -
+       the maker has moved a model to V3.0 it is a separate product instead -
        they build only V3.0 now, it carries the driver board, and it sells for
        what the old with-driver configuration did. fittedAlternative names it,
        so the arithmetic below still finds the cheaper assembled answer rather
@@ -1417,14 +1417,14 @@
       var step = fitted.price - p.price;
       /* A sibling variant is "with driver"; a V3.0 successor has a name of its
          own and is worth saying, because it is not the same actuator with a
-         board bolted on - it is the revision CubeMars still builds. */
+         board bolted on - it is the revision still in production. */
       var sup = fitted.id === p.fittedAlternative;
       return '<div class="addon"><div>' +
         '<span class="addon-label">Need the driver?</span>' +
         esc((sup ? "The " + fitted.name : "With driver") + " is " + money(step) +
             " more than this one and comes assembled " + "—" + " " +
             money(b.price - step) + " less than fitting the board yourself" +
-            (sup ? ", and it is the version CubeMars still builds" : "") + ".") +
+            (sup ? ", and it is the version still in production" : "") + ".") +
         "</div>" +
         '<a class="btn btn-ghost" href="' + productHref(fitted) + '">' +
           (sup ? "See the V3.0" : "See with driver") + "</a></div>";
