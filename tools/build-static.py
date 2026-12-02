@@ -270,8 +270,7 @@ def foot_markup(cols):
             '<li><a href="comparisons.html">Comparisons</a></li>'
             '<li><a href="part-numbers.html">How to read a part number</a></li>'
             '<li><a href="contact.html">Contact</a></li></ul>'
-            '<p>Picasso Intelligence LLC, New York. Authorized CubeMars '
-            'distributor for North America.</p></footer>') % shop
+            '<p>Picasso Intelligence LLC, New York.</p></footer>') % shop
 
 
 def inject_gtag(html):
@@ -644,9 +643,8 @@ def llms_txt(products, cols, apps, pairs=()):
 
     out = ["# Picasso Intelligence",
            "",
-           "> Authorized CubeMars distributor for North America. Robotic "
-           "actuators, frameless and gimbal motors and underwater thrusters, "
-           "sold and supported from the United States.",
+           "> Robotic actuators, frameless and gimbal motors and underwater "
+           "thrusters, sold and supported from the United States.",
            "",
            "Prices are in US dollars and are what the site charges. Import "
            "duty on orders to the United States is paid by us, so there is no "
@@ -895,8 +893,7 @@ def org_ld():
         "url": SITE + "/",
         "logo": SITE + "/apple-touch-icon.png",
         "email": "info@picassointelligence.com",
-        "description": ("Authorized CubeMars distributor for North America. "
-                        "Robotic actuators, frameless and gimbal motors and "
+        "description": ("Robotic actuators, frameless and gimbal motors and "
                         "underwater thrusters, sold and supported from the "
                         "United States with import duty paid."),
         "address": {
@@ -1116,11 +1113,10 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
 
     title = "%s — %s %s | Picasso Intelligence" % (p["name"], torque_text(torque), kind) \
         if torque else "%s — %s | Picasso Intelligence" % (p["name"], p["series"])
-    # The distributor claim is true of CubeMars and of nothing else we list,
-    # so it is made on CubeMars pages and nowhere else.
-    auth = ("an authorized North American CubeMars distributor"
-            if p.get("brand", "CubeMars") == "CubeMars"
-            else "a US distributor")
+    # No brand-authorisation claim anywhere. We import, clear and support;
+    # saying so needs no permission, and asserting one only invites the
+    # question of who granted it.
+    auth = "a US distributor"
     desc = ("%s %s. %s. Full specifications and pricing from %s."
             % (p["name"], kind, summary, auth)) if summary else (
         "%s from the %s. Specifications and pricing from %s."

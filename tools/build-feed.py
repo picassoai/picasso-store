@@ -244,7 +244,7 @@ def main():
 <channel>
   <title>Picasso Intelligence</title>
   <link>%s</link>
-  <description>Robotic actuators, frameless and gimbal motors and underwater thrusters from an authorized CubeMars distributor for North America. Sold and supported from the United States, with import duty paid on US orders.</description>
+  <description>Robotic actuators, frameless and gimbal motors and underwater thrusters, sold and supported from the United States, with import duty paid on US orders.</description>
 %s
 </channel>
 </rss>
