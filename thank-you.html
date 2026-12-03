@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#548490">
+<title>Order received — Picasso Intelligence</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/site.css">
+<!--gtag-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18556985810"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18556985810');</script>
+<!--/gtag-->
+</head>
+<body data-page="thank-you">
+
+<div id="site-header"></div>
+
+<section class="section">
+  <div class="wrap-narrow">
+    <h1>Thank you — your order is in</h1>
+    <p class="order-ref" data-order-ref hidden></p>
+    <p class="lede">Stripe has your payment and we have your order. Your receipt is on
+      its way to the email address you used at checkout.</p>
+
+    <h2 style="margin-top:36px">What happens next</h2>
+    <ol class="next-steps">
+      <li><strong>We confirm the order by email</strong>, usually the same business day.
+        If anything about the specification looks wrong for what you are building, we
+        will say so before we ship rather than after.</li>
+      <li><strong>We confirm your lead time by email.</strong> It depends on the model and the
+        quantity, so we tell you the date rather than leave you guessing. You will get the carrier
+        and tracking number as soon as the shipment is booked, and import duty is already paid —
+        there is nothing to settle on delivery.</li>
+      <li><strong>Bank transfers take a few days to clear.</strong> If you paid by US
+        bank account rather than card, we ship once the payment settles.</li>
+    </ol>
+
+    <h2 style="margin-top:36px">If something is not right</h2>
+    <p>Email <a href="mailto:info@picassointelligence.com">info@picassointelligence.com</a>
+      with your order reference. A change of address or quantity is easy while the order is
+      still with us — tell us early and it costs nothing. If a part arrives faulty or you ordered
+      the wrong one, we send you an RMA number and the return address; the terms are on our
+      <a href="refund-policy.html">returns page</a>.</p>
+
+    <p style="margin-top:32px">
+      <a class="btn btn-accent" href="index.html">Back to the catalogue</a>
+      <a class="btn" href="contact.html" style="margin-left:10px">Talk to an engineer</a>
+    </p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script>
+/* Report the purchase to Google Ads. Two guards against counting one order
+   twice: transaction_id, which Google de-duplicates on, and a session flag,
+   which stops a refresh from sending a second one at all. The value comes
+   from the worker on the success URL - never a margin figure, which this
+   page would hand to anyone who opened it. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ref = q.get("o");
+  if (!ref || typeof gtag !== "function") return;
+  var key = "conv:" + ref;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+  } catch (e) {}
+  var v = parseFloat(q.get("v"));
+  gtag("event", "conversion", {
+    send_to: "AW-18556985810/hW6nCI6Wk7QdENLD1JBF",
+    transaction_id: ref,
+    value: isFinite(v) && v > 0 ? v : 0,
+    currency: "USD"
+  });
+})();
+</script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
