@@ -807,6 +807,12 @@ def _special_handling():
 
 SPECIAL_HANDLING = _special_handling()
 
+# "RI or RO", named from the rule and not from the product being rendered:
+# the fee is triggered by either line, so an RO page that named only RO
+# would be describing a narrower condition than the one being charged.
+HANDLING_SERIES = " or ".join(s.replace(" Series", "")
+                              for s in SPECIAL_HANDLING["series"])
+
 
 def handling_note(p):
     """Said on the product page because the cart is too late to learn it.
@@ -815,10 +821,10 @@ def handling_note(p):
     if p["series"] not in SPECIAL_HANDLING["series"]:
         return ""
     return ('<p class="notice"><strong>US$%g %s per order.</strong> '
-            'This applies once to an order containing any %s motor, however '
-            'many you buy.</p>'
+            'This applies once to an order containing any %s Series motor, '
+            'however many you buy.</p>'
             % (SPECIAL_HANDLING["fee"], SPECIAL_HANDLING["label"].lower(),
-               p["series"]))
+               HANDLING_SERIES))
 
 
 def freight_note():

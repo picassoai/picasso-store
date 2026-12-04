@@ -541,6 +541,16 @@
     return hit ? r.fee : 0;
   }
 
+  /* "RI or RO Series", named from the rule and not from the product on
+     screen: the fee is triggered by either line, so an RO page that named
+     only RO would describe a narrower condition than the one charged. */
+  function handlingSeries() {
+    var r = S.specialHandling;
+    return (r ? r.series : []).map(function (s) {
+      return s.replace(" Series", "");
+    }).join(" or ") + " Series";
+  }
+
   /* The subtotal at which freight stops being charged, read from the band
      table rather than written into the sentence that quotes it. Prose that
      repeats a threshold goes stale silently: the shipping page was still
@@ -1532,7 +1542,8 @@
               ? '<p class="notice"><strong>' + money(S.specialHandling.fee) +
                 ' ' + esc(S.specialHandling.label.toLowerCase()) +
                 ' per order.</strong> This applies once to an order ' +
-                'containing any ' + esc(p.series) + ' motor, however many ' +
+                'containing any ' + esc(handlingSeries()) + ' motor, ' +
+                'however many ' +
                 'you buy.</p>'
               : "") +
             '<div class="buy">' +

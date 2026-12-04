@@ -83,7 +83,7 @@ window.SITE = {
      into worker/shipping.json, the worker charges it from the cart it was
      sent, and the cart and the product page read it from here. One place. */
   specialHandling: { "fee": 250, "label": "Special handling fee",
-                     "series": ["RI Series"] },
+                     "series": ["RI Series", "RO Series"] },
   address: "215 W 125th St, New York, NY 10027",
   location: "New York",
   linkedin: "#",

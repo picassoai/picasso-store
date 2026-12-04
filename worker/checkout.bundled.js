@@ -605,7 +605,8 @@ const SHIPPING = {
     "fee": 250,
     "label": "Special handling fee",
     "series": [
-      "RI Series"
+      "RI Series",
+      "RO Series"
     ]
   },
   "zones": [
