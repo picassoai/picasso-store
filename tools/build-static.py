@@ -784,6 +784,43 @@ def free_from():
     return None
 
 
+def _special_handling():
+    """The fee rule out of data.js, brace-matched the way the zones are:
+    a second copy here is how the shipping page came to promise a rate the
+    cart had stopped charging."""
+    src = read("assets/js/data.js")
+    i = src.index("specialHandling: ") + len("specialHandling: ")
+    depth, j = 0, i
+    while True:
+        if src[j] == "{":
+            depth += 1
+        elif src[j] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        j += 1
+    rule = json.loads(src[i:j + 1])
+    assert rule["fee"] > 0, "specialHandling has no fee"
+    assert rule["series"], "specialHandling matches no series"
+    return rule
+
+
+SPECIAL_HANDLING = _special_handling()
+
+
+def handling_note(p):
+    """Said on the product page because the cart is too late to learn it.
+    A $250 fee on a $48 motor discovered at checkout reads as a bait; said
+    here it is a condition of sale the reader can price before adding."""
+    if p["series"] not in SPECIAL_HANDLING["series"]:
+        return ""
+    return ('<p class="notice"><strong>US$%g %s per order.</strong> '
+            'This applies once to an order containing any %s motor, however '
+            'many you buy.</p>'
+            % (SPECIAL_HANDLING["fee"], SPECIAL_HANDLING["label"].lower(),
+               p["series"]))
+
+
 def freight_note():
     """What app.js already says under the price, said on the crawled page too.
     Without it a search result shows the single-unit freight out of the
@@ -1260,7 +1297,7 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
         landed_cost_note(p) +
         variant_figure(p) +
         ("<p>%s</p>" % esc(p["blurb"]) if p["blurb"] else ""),
-        freight_note(),
+        handling_note(p) + freight_note(),
         alt, table + tech_figures(p) + download_block(p),
         json.dumps(ld, ensure_ascii=False))
 
@@ -1537,7 +1574,8 @@ def main():
     for z in zones:
         assert z["rates"][-1]["upTo"] is None, "zone %s has no catch-all band" % z["code"]
     self_serve_max = int(re.search(r"selfServeMax:\s*(\d+)", data_src).group(1))
-    shipping = {"selfServeMax": self_serve_max, "zones": zones}
+    shipping = {"selfServeMax": self_serve_max, "zones": zones,
+                "specialHandling": SPECIAL_HANDLING}
     write("worker/shipping.json", json_dump(shipping))
 
     # Cloudflare's dashboard editor has no bundler, so also emit a single file

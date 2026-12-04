@@ -459,11 +459,6 @@
     "name": "RI85-PH KV85 with connector",
     "series": "RI Series"
   },
-  "rmd-h-70-15-200-c": {
-    "cents": 29500,
-    "name": "MyActuator RMD-H-70-15-200-C",
-    "series": "H Series"
-  },
   "ro100-kv55-lite": {
     "cents": 17600,
     "name": "RO100 KV55 Lite",

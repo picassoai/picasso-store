@@ -31,32 +31,6 @@
     <g:max_transit_time>10</g:max_transit_time>
   </item>
   <item>
-    <g:id>rmd-h-70-15-200-c</g:id>
-    <g:title>MyActuator RMD-H-70-15-200-C — Direct Drive Motors</g:title>
-    <g:description>800 mN·m rated and 2 N·m peak from a Ф70 x 49.5 mm, 470 g frame, direct drive on 48 V. 2400 RPM rated and 2800 RPM no-load. A 70 mm direct drive with the bore running straight through it, so the harness passes through the joint rather than around it. Torque comes off the rotor with no gearbox in between: nothing to take up as backlash, and nothing in the drivetrain to wear. The driver, the CAN bus and a 17-bit absolute encoder all sit inside the housing, so this commissions as one part — unlike the bare R-series motors alongside it, which need a driver chosen and tuned before they turn. Rated Torque 0.8; Peak Torque 2; OD 70; Weight 470; Reduction Ratio 1:1; Rated Voltage 48. Delivered duty paid from a US distributor; no customs for you to clear and no carrier invoice after delivery.</g:description>
-    <g:link>https://picassointelligence.com/rmd-h-70-15-200-c.html</g:link>
-    <g:image_link>https://picassointelligence.com/assets/img/products-branded/rmd-h-70-15-200-c-1.webp</g:image_link>
-
-    <g:condition>new</g:condition>
-    <g:availability>in_stock</g:availability>
-    <g:price>295.00 USD</g:price>
-    <g:brand>MyActuator</g:brand>
-    <g:mpn>MyActuator RMD-H-70-15-200-C</g:mpn>
-    <g:identifier_exists>no</g:identifier_exists>
-    <g:google_product_category>7275</g:google_product_category>
-    <g:product_type>Direct Drive Motors</g:product_type>
-    <g:custom_label_0>tier-c-under-300</g:custom_label_0>
-    <g:shipping>
-      <g:country>US</g:country>
-      <g:service>Standard</g:service>
-      <g:price>0.00 USD</g:price>
-    </g:shipping>
-    <g:min_handling_time>1</g:min_handling_time>
-    <g:max_handling_time>3</g:max_handling_time>
-    <g:min_transit_time>5</g:min_transit_time>
-    <g:max_transit_time>10</g:max_transit_time>
-  </item>
-  <item>
     <g:id>r100-kv90</g:id>
     <g:title>CubeMars R100 KV90 — Direct Drive Motors</g:title>
     <g:description>3.7 N·m rated and 11 N·m peak from a Ф106.8 mm, 731 g housed frame, direct drive on 48 V. Kv 90, 35 A continuous and 104 A peak, with Hall sensors built in. The manufacturer lists it for heavy-load legged robots. The largest of the R series, and the only direct drive here that arrives as a finished motor: the Hall sensors, the bearings and the bore are already in it, where the frameless RI and RO rotors leave all three to you. There is no gearbox, so there is no backlash to take up and nothing in the drivetrain to wear. Mounting holes are left in the bell for a harmonic drive or a flange when the joint needs more torque than 11 N·m. Rated Torque 3.7; Peak Torque 11; OD 106.8; Weight 731; Reduction Ratio 1:1; Rated Voltage 48. Delivered duty paid from a US distributor; no customs for you to clear and no carrier invoice after delivery.</g:description>

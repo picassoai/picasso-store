@@ -493,11 +493,6 @@ const PRICES = {
     "name": "RI85-PH KV85 with connector",
     "series": "RI Series"
   },
-  "rmd-h-70-15-200-c": {
-    "cents": 29500,
-    "name": "MyActuator RMD-H-70-15-200-C",
-    "series": "H Series"
-  },
   "ro100-kv55-lite": {
     "cents": 17600,
     "name": "RO100 KV55 Lite",
@@ -606,6 +601,13 @@ const PRICES = {
 };
 const SHIPPING = {
   "selfServeMax": 5000,
+  "specialHandling": {
+    "fee": 250,
+    "label": "Special handling fee",
+    "series": [
+      "RI Series"
+    ]
+  },
   "zones": [
     {
       "code": "US",
@@ -709,6 +711,18 @@ function json(body, status = 200) {
   });
 }
 
+/* Charged once per order, not per line: the trigger is whether the cart
+   holds any of the series at all. Series-matched, not id-matched, so a new
+   model in the series inherits it from data.js and not from an edit here.
+   This runs on the cart the worker was sent, never on a total the browser
+   computed - a fee the browser could decide is a fee it could drop. */
+function handlingCents(lines) {
+  const rule = SHIPPING.specialHandling;
+  if (!rule || !rule.fee) return 0;
+  const hit = lines.some((l) => rule.series.includes(l.item.series));
+  return hit ? rule.fee * 100 : 0;
+}
+
 const money = (cents) => (cents / 100).toFixed(2);
 const usd = (cents) => ({ currency_code: "USD", value: money(cents) });
 
@@ -741,7 +755,8 @@ function priceCart(cart, zoneCode) {
         "back with volume pricing.",
     };
   }
-  return { zone, lines, subtotal, freight: freightCents(zone, subtotal) };
+  return { zone, lines, subtotal, freight: freightCents(zone, subtotal),
+           handling: handlingCents(lines) };
 }
 
 /* ---------- PayPal ------------------------------------------------------ */
@@ -789,6 +804,13 @@ async function taxCents(env, priced, address) {
     form.set(`line_items[${i}][reference]`, l.id);
   });
   form.set("shipping_cost[amount]", String(priced.freight));
+  /* Taxable as part of the sale where the sale is taxable, so it goes in as
+     a line rather than riding on shipping_cost. */
+  if (priced.handling) {
+    const h = priced.lines.length;
+    form.set(`line_items[${h}][amount]`, String(priced.handling));
+    form.set(`line_items[${h}][reference]`, "special-handling");
+  }
   const a = address;
   if (a.city) form.set("customer_details[address][city]", a.city);
   if (a.state) form.set("customer_details[address][state]", a.state);
@@ -816,10 +838,11 @@ async function taxCents(env, priced, address) {
 
 function paypalAmount(priced, tax) {
   return {
-    ...usd(priced.subtotal + priced.freight + tax),
+    ...usd(priced.subtotal + priced.freight + priced.handling + tax),
     breakdown: {
       item_total: usd(priced.subtotal),
       shipping: usd(priced.freight),
+      handling: usd(priced.handling),
       tax_total: usd(tax),
     },
   };
@@ -950,7 +973,7 @@ async function stripeSession(payload, env) {
   if (!env.STRIPE_SECRET_KEY) return json({ error: "Checkout is not configured." }, 500);
   const priced = priceCart(payload.lines, payload.zone);
   if (priced.error) return json({ error: priced.error }, 400);
-  const { zone, lines, freight } = priced;
+  const { zone, lines, freight, handling } = priced;
 
   const form = new URLSearchParams();
   lines.forEach((l, i) => {
@@ -962,6 +985,20 @@ async function stripeSession(payload, env) {
       form.set(`line_items[${i}][price_data][product_data][description]`, l.item.series);
     }
   });
+
+  /* Its own line on the Checkout page. Folded into shipping it would read
+     as freight, which it is not, and the customer could not tell what the
+     number was for. */
+  if (handling) {
+    const h = lines.length;
+    form.set(`line_items[${h}][quantity]`, "1");
+    form.set(`line_items[${h}][price_data][currency]`, "usd");
+    form.set(`line_items[${h}][price_data][unit_amount]`, String(handling));
+    form.set(`line_items[${h}][price_data][product_data][name]`,
+             SHIPPING.specialHandling.label);
+    form.set(`line_items[${h}][price_data][product_data][description]`,
+             "Charged once per order");
+  }
 
   form.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(freight));
@@ -1081,7 +1118,8 @@ async function paypalTax(payload, env) {
     path: "/purchase_units/@reference_id=='default'/amount",
     value: paypalAmount(priced, tax),
   }]);
-  return json({ tax: money(tax), total: money(priced.subtotal + priced.freight + tax) });
+  return json({ tax: money(tax),
+                total: money(priced.subtotal + priced.freight + priced.handling + tax) });
 }
 
 async function paypalCapture(payload, env) {

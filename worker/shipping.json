@@ -1,5 +1,12 @@
 {
   "selfServeMax": 5000,
+  "specialHandling": {
+    "fee": 250,
+    "label": "Special handling fee",
+    "series": [
+      "RI Series"
+    ]
+  },
   "zones": [
     {
       "code": "US",

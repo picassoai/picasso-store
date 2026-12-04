@@ -528,6 +528,19 @@
     return null;
   }
 
+  /* Charged once per order, not per line. Read from SITE so the cart, the
+     product page and the worker cannot drift apart - the worker decides the
+     real figure, this only has to agree with it. */
+  function handlingFee(lines) {
+    var r = S.specialHandling;
+    if (!r || !r.fee) return 0;
+    var hit = (lines || Cart.read()).some(function (l) {
+      var p = product(l.id);
+      return p && r.series.indexOf(p.series) !== -1;
+    });
+    return hit ? r.fee : 0;
+  }
+
   /* The subtotal at which freight stops being charged, read from the band
      table rather than written into the sentence that quotes it. Prose that
      repeats a threshold goes stale silently: the shipping page was still
@@ -1511,6 +1524,17 @@
             '<p class="muted" style="font-size:13px">' + esc(p.brand) +
               ' prices this line per order rather than publishing a list price. Send the model and quantity and we will come back with a firm number.</p>'
           : variantSwitch(p) + '<div class="price">' + money(p.price) + "</div>" +
+            /* Above Add to cart, not under it. A $250 fee on a $48 motor
+               found at checkout reads as a bait; read here it is a
+               condition the buyer can price before adding. */
+            (S.specialHandling &&
+             S.specialHandling.series.indexOf(p.series) !== -1
+              ? '<p class="notice"><strong>' + money(S.specialHandling.fee) +
+                ' ' + esc(S.specialHandling.label.toLowerCase()) +
+                ' per order.</strong> This applies once to an order ' +
+                'containing any ' + esc(p.series) + ' motor, however many ' +
+                'you buy.</p>'
+              : "") +
             '<div class="buy">' +
               '<div class="qty">' +
                 '<button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button>' +
@@ -1664,6 +1688,7 @@
     var sub = Cart.subtotal();
     var z = chosenZone();
     var f = freight(z, sub);
+    var h = handlingFee();
     var nb = nextBand(z, sub);
     var list = zones();
 
@@ -1690,12 +1715,16 @@
         ? '<p class="ship-nudge">Add ' + money(nb.spend) + " more and shipping " +
           (nb.cost === 0 ? "is on us." : "drops to " + money(nb.cost) + ".") + "</p>"
         : "") +
+      (h
+        ? '<div class="row"><span>' + esc(S.specialHandling.label) +
+          '</span><span>' + money(h) + "</span></div>"
+        : "") +
       (z
         ? '<div class="row"><span>Import duty</span><span class="muted">' +
           (z.dutyPaid ? "Included" : "Payable on delivery") + "</span></div>"
         : "") +
       '<div class="row"><span>Sales tax</span><span class="muted">Where applicable</span></div>' +
-      '<div class="row total"><span>Total</span><span>' + money(sub + (f || 0)) + "</span></div>" +
+      '<div class="row total"><span>Total</span><span>' + money(sub + (f || 0) + h) + "</span></div>" +
       (withCheckout
         ? (S.selfServeMax && sub > S.selfServeMax
             ? /* Above the button, not under it: this is the reason the Checkout
