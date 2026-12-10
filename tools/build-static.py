@@ -1159,11 +1159,10 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
     # No brand-authorisation claim anywhere. We import, clear and support;
     # saying so needs no permission, and asserting one only invites the
     # question of who granted it.
-    auth = "a US distributor"
-    desc = ("%s %s. %s. Full specifications and pricing from %s."
-            % (p["name"], kind, summary, auth)) if summary else (
-        "%s from the %s. Specifications and pricing from %s."
-        % (p["name"], p["series"], auth))
+    desc = ("%s %s. %s. Full specifications and pricing."
+            % (p["name"], kind, summary)) if summary else (
+        "%s from the %s. Specifications and pricing."
+        % (p["name"], p["series"]))
 
     # Everything below sits inside [data-pdp], which app.js overwrites with
     # innerHTML - so the rendered page is unchanged and nothing is duplicated,

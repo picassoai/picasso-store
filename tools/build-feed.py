@@ -2,7 +2,7 @@
 # coding: utf-8
 """Generate the Google Merchant Center product feed.
 
-Organic ranking against a distributor twenty years older is slow. Shopping is
+Organic ranking against an incumbent twenty years older is slow. Shopping is
 not: a feed puts every model in front of someone searching the part number,
 with the price beside it, without waiting to out-rank anybody.
 
@@ -159,8 +159,8 @@ def item(p, zones, coll_name):
     desc = " ".join(x for x in (p.get("fit"), p["blurb"]) if x)
     if bits:
         desc = (desc + " " if desc else "") + "; ".join(bits) + "."
-    desc += (" Delivered duty paid from a US distributor; no customs for you "
-             "to clear and no carrier invoice after delivery.")
+    desc += (" Delivered duty paid; no customs for you to clear and no "
+             "carrier invoice after delivery.")
 
     extra = "\n".join("    <g:additional_image_link>%s</g:additional_image_link>" % esc(i)
                       for i in imgs[1:10])
@@ -236,9 +236,9 @@ def main():
     # States" until 2026-11-14. We hold no US stock - goods ship from the
     # factory - so that was false, and it is also Pendulum's own line. It had
     # been sitting in the feed Merchant Center was reviewing. What replaced it
-    # is claim-for-claim defensible: the distributor status is on the site,
-    # support really is ours, and US orders really do ship DDP. Do not put a
-    # stock, warehouse or dispatch-time claim back in here.
+    # is claim-for-claim defensible: support really is ours and US orders
+    # really do ship DDP. Do not put a stock, warehouse or dispatch-time
+    # claim back in here, and make no channel-status claim either.
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
 <channel>

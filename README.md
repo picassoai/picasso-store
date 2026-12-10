@@ -88,8 +88,7 @@ Everything user-facing is in `assets/js/data.js`.
 
 - [ ] Re-verify every CubeMars price against their store
 - [ ] Replace the `(555)` phone and the placeholder email in `SITE`
-- [ ] Only write "Authorized Distributor" if you have signed distribution
-      agreements
+- [ ] Make no channel-status claim about the brand anywhere in site copy
 - [ ] The site deliberately makes **no stock, warehouse, lead-time, free-shipping,
       or duty-free claims** — shipping and duty are "quoted per order" throughout.
       Do not reintroduce "stocked in the USA", "same-day dispatch", or "no tariffs"
