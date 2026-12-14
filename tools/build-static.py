@@ -898,18 +898,20 @@ def shipping_ld(price):
 
 
 def return_ld():
-    """MerchantReturnPolicy from refund-policy.html: unopened stock, 14 days,
-    buyer pays the return freight. Google's offer-level subset has no
-    restockingFee, so the 15% stays on the page rather than being misdeclared
-    here as something it is not."""
+    """MerchantReturnPolicy from refund-policy.html: sales are final.
+
+    The page still replaces a wrong item, transit damage, and a defect inside
+    six months, all at our cost. But schema.org offers three categories - a
+    finite window, an unlimited one, or none - and has no vocabulary for
+    "refused except where we are at fault". Declaring the 14-day unopened
+    window we no longer offer would be the worse error of the two, so this
+    says not permitted and the exceptions stay on the page, where a reader
+    sees what they actually cover."""
     return {
         "@type": "MerchantReturnPolicy",
         "applicableCountry": "US",
         "returnPolicyCategory":
-            "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 14,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "https://schema.org/MerchantReturnNotPermitted",
     }
 
 
