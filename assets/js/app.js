@@ -419,6 +419,8 @@
           '<div><h4>Help</h4><ul>' +
             '<li><a href="contact.html">Contact us</a></li>' +
             '<li><a href="index.html#faq">FAQ</a></li>' +
+            '<li><a href="shipping-policy.html">Shipping policy</a></li>' +
+            '<li><a href="refund-policy.html">Return policy</a></li>' +
             '<li><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></li>' +
           '</ul></div>' +
           '<div class="news"><h4>Get updates</h4>' +
@@ -436,8 +438,6 @@
           '<nav>' +
             '<a href="comparisons.html">Comparisons</a>' +
             '<a href="part-numbers.html">How to read a part number</a>' +
-            '<a href="shipping-policy.html">Shipping</a>' +
-            '<a href="refund-policy.html">Returns</a>' +
             '<a href="terms-of-service.html">Terms</a>' +
             '<a href="privacy-policy.html">Privacy</a>' +
             '<a href="track.html">Track an order</a>' +
