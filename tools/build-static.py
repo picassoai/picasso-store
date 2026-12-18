@@ -101,11 +101,16 @@ def last_commit_date():
 
 # ---------------------------------------------------------------- parse data.js
 
+def price_key(p):
+    """Sort key that puts quote-only parts (price None) after priced ones."""
+    return float("inf") if p["price"] is None else p["price"]
+
+
 def parse_products(src):
     out = []
     pat = re.compile(
         r'\{\s*id:\s*"([a-z0-9\-]+)",\s*name:\s*"([^"]+)",\s*brand:\s*"([^"]*)",'
-        r'\s*series:\s*"([^"]*)",\s*collection:\s*"([^"]*)".*?price:\s*([0-9.]+)'
+        r'\s*series:\s*"([^"]*)",\s*collection:\s*"([^"]*)".*?price:\s*(null|[0-9.]+)'
         r'(.*?)(?=\n  \{ id:|\n\];)', re.S)
     for m in pat.finditer(src):
         pid, name, brand, series, coll, price, tail = m.groups()
@@ -136,7 +141,8 @@ def parse_products(src):
         grp = re.search(r'variantGroup: "([^"]+)"', head)
         out.append({
             "id": pid, "name": name, "brand": brand, "series": series,
-            "collection": coll, "price": float(price), "specs": specs,
+            "collection": coll,
+            "price": None if price == "null" else float(price), "specs": specs,
             "group": grp.group(1) if grp else None,
             "blurb": blurb.group(1).replace('\\"', '"') if blurb else "",
             "images": re.findall(r'"([^"]+)"', imgs.group(1)) if imgs else [],
@@ -163,7 +169,7 @@ def parse_products(src):
     lead = {}
     for pr in out:
         g = pr["group"]
-        if g and (g not in lead or pr["price"] < lead[g]["price"]):
+        if g and (g not in lead or price_key(pr) < price_key(lead[g])):
             lead[g] = pr
     for pr in out:
         pr["lead"] = lead[pr["group"]]["id"] if pr["group"] else pr["id"]
@@ -379,6 +385,10 @@ def andjoin(items):
 
 def fmt_price(v):
     return ("%.2f" % v).rstrip("0").rstrip(".")
+
+
+def price_text(p):
+    return "price on request" if p["price"] is None else "US$%.2f" % p["price"]
 
 
 def cmp_num(p, key, which="first"):
@@ -657,14 +667,15 @@ def llms_txt(products, cols, apps, pairs=()):
                              key=lambda kv: names.get(kv[0], kv[0])):
         out.append("## %s" % names.get(cid, cid))
         out.append("")
-        for p in sorted(items, key=lambda q: q["price"]):
+        for p in sorted(items, key=price_key):
             why = p["fit"] or p["blurb"]
             why = re.sub(r"\s+", " ", why).strip()
             if len(why) > 300:
                 why = why[:300].rsplit(" ", 1)[0] + "..."
-            out.append("- [%s](%s/%s.html): US$%s. %s"
-                       % (p["name"], SITE, p["id"],
-                          ("%.2f" % p["price"]).rstrip("0").rstrip("."), why))
+            cost = ("price on request" if p["price"] is None else
+                    "US$" + fmt_price(p["price"]))
+            out.append("- [%s](%s/%s.html): %s. %s"
+                       % (p["name"], SITE, p["id"], cost, why))
         out.append("")
 
     if pairs:
@@ -784,47 +795,9 @@ def free_from():
     return None
 
 
-def _special_handling():
-    """The fee rule out of data.js, brace-matched the way the zones are:
-    a second copy here is how the shipping page came to promise a rate the
-    cart had stopped charging."""
-    src = read("assets/js/data.js")
-    i = src.index("specialHandling: ") + len("specialHandling: ")
-    depth, j = 0, i
-    while True:
-        if src[j] == "{":
-            depth += 1
-        elif src[j] == "}":
-            depth -= 1
-            if depth == 0:
-                break
-        j += 1
-    rule = json.loads(src[i:j + 1])
-    assert rule["fee"] > 0, "specialHandling has no fee"
-    assert rule["series"], "specialHandling matches no series"
-    return rule
-
-
-SPECIAL_HANDLING = _special_handling()
-
-# "RI or RO", named from the rule and not from the product being rendered:
-# the fee is triggered by either line, so an RO page that named only RO
-# would be describing a narrower condition than the one being charged.
-HANDLING_SERIES = " or ".join(s.replace(" Series", "")
-                              for s in SPECIAL_HANDLING["series"])
-
-
-def handling_note(p):
-    """Said on the product page because the cart is too late to learn it.
-    A $250 fee on a $48 motor discovered at checkout reads as a bait; said
-    here it is a condition of sale the reader can price before adding."""
-    if p["series"] not in SPECIAL_HANDLING["series"]:
-        return ""
-    return ('<p class="notice"><strong>US$%g %s per order.</strong> '
-            'This applies once to an order containing any %s Series motor, '
-            'however many you buy.</p>'
-            % (SPECIAL_HANDLING["fee"], SPECIAL_HANDLING["label"].lower(),
-               HANDLING_SERIES))
+QUOTE_NOTE = ('<p class="notice">Supplied to order rather than held in stock. '
+              'Send the model and quantity and we will come back with a firm '
+              'price and the shipping options.</p>')
 
 
 def freight_note():
@@ -1238,8 +1211,8 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
     sibs = [q for q in siblings if q["id"] != p["id"]]
     alt = ""
     if sibs:
-        links = "".join('<li><a href="%s.html">%s — US$%.2f</a></li>'
-                        % (q["id"], esc(q["name"]), q["price"]) for q in sibs)
+        links = "".join('<li><a href="%s.html">%s — %s</a></li>'
+                        % (q["id"], esc(q["name"]), price_text(q)) for q in sibs)
         alt = ("<h2>%s</h2><ul>%s</ul>"
                % (esc(p["variantAxis"] or "Other versions"), links))
 
@@ -1256,7 +1229,7 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
     # Google's own July 2026 review-snippet guideline, whose penalty is a manual
     # action that would take the merchant-listing fields below down with it.
     # Missing them costs us a star rating. It costs us nothing that sells a motor.
-    ld = {
+    ld = None if p["price"] is None else {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": p["name"],
@@ -1274,7 +1247,7 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
             "hasMerchantReturnPolicy": return_ld(),
         },
     }
-    if p["images"]:
+    if ld and p["images"]:
         ld["image"] = ["%s/assets/img/products-branded/%s" % (SITE, i) for i in p["images"]]
 
     body = """<div class="wrap">
@@ -1283,7 +1256,7 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
     <h1>%s</h1>
     %s
     <p>%s%s</p>
-    <p><strong>US$%.2f</strong></p>
+    <p><strong>%s</strong></p>
     %s
     %s
     %s
@@ -1294,19 +1267,20 @@ def product_page(p, actuators=frozenset(["integrated"]), siblings=(), coll_name=
 <section class="section alt">
   <div class="wrap" data-related></div>
 </section>
-<script type="application/ld+json">%s</script>""" % (
+%s""" % (
         crumbs, esc(p["name"]), img + video_block(p),
         esc(p["series"] + ". ") if p["series"] else "",
         esc(summary + "." if summary else ""),
-        p["price"],
+        "Price on request" if p["price"] is None else "US$%.2f" % p["price"],
         ("<p>%s</p>" % esc(p["fit"]) if p["fit"] else "") +
         ("<p>%s</p>" % esc(which) if which else "") +
         landed_cost_note(p) +
         variant_figure(p) +
         ("<p>%s</p>" % esc(p["blurb"]) if p["blurb"] else ""),
-        handling_note(p) + freight_note(),
+        QUOTE_NOTE if p["price"] is None else freight_note(),
         alt, table + tech_figures(p) + download_block(p),
-        json.dumps(ld, ensure_ascii=False))
+        ('<script type="application/ld+json">%s</script>'
+         % json.dumps(ld, ensure_ascii=False)) if ld else "")
 
     trail = [("Store", "index.html")]
     if coll_name:
@@ -1333,8 +1307,8 @@ def browse_body(h1, blurb, listing=()):
     def row(q):
         t = lead_num(q["specs"].get("Rated Torque (N·m)"))
         lead = "%s rated, " % torque_text(t) if t else ""
-        return ('<li><a href="%s.html">%s</a> &mdash; %sUS$%.2f</li>'
-                % (q["id"], esc(q["name"]), esc(lead), q["price"]))
+        return ('<li><a href="%s.html">%s</a> &mdash; %s%s</li>'
+                % (q["id"], esc(q["name"]), esc(lead), price_text(q)))
 
     rows = "".join(row(q) for q in listing)
     grid = ('<ul class="grid" data-grid>%s</ul>' % rows) if rows else \
@@ -1387,7 +1361,7 @@ def joint_page(j, products=None):
     desc = j["note"][:155].rsplit(" ", 1)[0] + "…"
     by_id = {q["id"]: q for q in (products or [])}
     mine = [by_id[i] for i in j.get("products", ()) if i in by_id]
-    mine.sort(key=lambda q: q["price"])
+    mine.sort(key=price_key)
     body = browse_body("%s joint actuators" % j["name"], j["note"], mine)
     return slug, page(title, desc, "%s/%s.html" % (SITE, slug),
                       '{ a: "%s", j: "%s" }' % (j["app"], j["id"]),
@@ -1433,7 +1407,7 @@ def collection_page(c, products=None):
     title = "%s | Picasso Intelligence" % c["name"]
     mine = [q for q in (products or [])
             if q["collection"] in held and q["canonical"] == q["id"]]
-    mine.sort(key=lambda q: q["price"])
+    mine.sort(key=price_key)
     return slug, page(title, c["blurb"], "%s/%s.html" % (SITE, slug),
                       '{ c: "%s" }' % c["id"],
                       browse_body(c["name"], c["blurb"], mine), "collection",
@@ -1449,7 +1423,7 @@ def application_page(a, products=None):
     # to an actuator. These are the pages the ads point at.
     by_id = {q["id"]: q for q in (products or [])}
     mine = [by_id[i] for i in a.get("products", ()) if i in by_id]
-    mine.sort(key=lambda q: q["price"])
+    mine.sort(key=price_key)
     return slug, page(title, a["blurb"], "%s/%s.html" % (SITE, slug),
                       '{ a: "%s" }' % a["id"],
                       browse_body("Actuators for %s" % a["name"], a["blurb"],
@@ -1556,6 +1530,8 @@ def main():
     # of the prices, generated here so it can never drift from the catalogue.
     prices = {}
     for pr in products:
+        if pr["price"] is None:
+            continue  # quote-only: never sold through the worker
         prices[pr["id"]] = {
             "name": pr["name"],
             "series": pr["series"],
@@ -1581,8 +1557,7 @@ def main():
     for z in zones:
         assert z["rates"][-1]["upTo"] is None, "zone %s has no catch-all band" % z["code"]
     self_serve_max = int(re.search(r"selfServeMax:\s*(\d+)", data_src).group(1))
-    shipping = {"selfServeMax": self_serve_max, "zones": zones,
-                "specialHandling": SPECIAL_HANDLING}
+    shipping = {"selfServeMax": self_serve_max, "zones": zones}
     write("worker/shipping.json", json_dump(shipping))
 
     # Cloudflare's dashboard editor has no bundler, so also emit a single file
